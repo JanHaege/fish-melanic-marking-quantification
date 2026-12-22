@@ -1,0 +1,56 @@
+# Settings of the scoring. L = body length, D = local body depth, flow = mean optical flow in px per frame.
+# To change for another setup: fps, frames, reference_boxes, and everything in px or gray values.
+# To change for another species: dlc_models, shape_model, src/melanic_scoring/flank_geometry.json (bar spacing, position and
+# thickness of the stripe), flank.fields.gap_width, face.ring and face.eyebar.
+fps: 10
+dlc_models: [Hsau_splitA-JH-2026-11-09, Hsau_splitB-JH-2026-11-09]    # folders under $DLC_MODELS
+shape_model: models/shape_model.json
+reference_boxes: reference_boxes.csv                                  # boxes drawn by hand where tags are hidden
+
+frames:
+  lit: 50                       # gray value of the upper white card
+  floor: 64                     # rows below the aquarium that are kept
+  max_light_change: 0.30        # no optical flow across a larger change of the white card
+  movement: {stay: 1.5, reach: 2.5}    # flow
+
+keypoints:
+  min_likelihood: 0.05
+  agree: 0.10                   # L; largest distance between the two models that is averaged
+  max_jump: 0.07                # L; from the median of the neighboring frames
+  gaps: {max_frames: 10, still_flow: 1.5, track_max_flow: 25, track_max_error: 30}
+  min_heading: 0.10             # L; horizontal eye-peduncle distance below which the heading is unclear
+  pelvic_max_off: 0.08          # L
+  plausible: {min_off: 0.03, z: 10, z_gill: 16, max_off: 4, clean_max: 0.05}    # offsets in L, z in robust s.d.
+
+flank:
+  stripe:
+    trend: 0.5                  # D; width of the running median that removes the shading
+    lower_ratio: 0.6            # contrast of the lower of two dark rows, relative to the upper one
+    reach: 0.06                 # D; from one gap to the next
+    min_contrast: 5             # gray values, median along the body
+    max_distance: 0.07          # D; of another dark row from the expected line
+  fields:
+    min_bar_contrast: 3         # gray values
+    gap_margin: 0.15            # of the gap between two bar fields
+    gap_width: [0.038, 0.128]    # L
+  boxes:
+    darkness_weight: 4          # darkness (markings) or paleness (flank control) against uniformity
+    dorsal_margin: 0.135        # D; left free at the dorsal and ventral edge
+    stripe_margins: [0.04, 0.02, 0.0]    # D; the first that leaves enough room
+    min_box_height: 10          # px
+    min_stripe_width: 12        # px; narrower stripe boxes are widened to it
+    front_margin: 0.02          # L
+    rear_margin: 0.5            # D
+
+face:
+  pupil:
+    max_distance: 0.020         # L (upper lip to peduncle); from the eye keypoint
+    step: 8                     # gray values from pupil to rim that count as a full step
+    complete: 0.75              # share of directions in which the rim must show
+    edge: 3.5                   # px from the steepest step to the outer side of the rim
+  ring: [1.05, 1.727]           # inner and outer edge, x pupil ellipse and x its mean radius
+  eyebar:                       # quarter circle on the lachrymal stripe; lengths as shares of the eye-operculum distance
+    before_suboperculum: 36     # degrees; the line through the middle of the upper edge, in front of the suboperculum keypoint
+    angle: [112, 132]           # its limits, degrees from the eye-operculum line
+    distance: 0.26              # from the pupil's center to the upper edge
+    radius: 0.143

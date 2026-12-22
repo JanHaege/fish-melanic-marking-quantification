@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the paper and the code record of that paper."
+title: 'Code for "Marking-specific temporal dynamics of physiological color change in a cichlid fish": recording, computer-vision scoring and analysis'
+authors:
+  - family-names: "Häge"
+    given-names: "Jan"
+    affiliation: "University of Helsinki"
+    orcid: "https://orcid.org/0000-0003-2371-1641"
+  - family-names: "Kratochwil"
+    given-names: "Claudius F."
+    affiliation: "University of Helsinki"
+    orcid: "https://orcid.org/0000-0002-5646-3114"
+license: MIT
+version: "1.0.0"
+repository-code: "https://github.com/JanHaege/fish-melanic-marking-quantification"
+type: software
+keywords:
+  - color change
+  - melanophores
+  - cichlid
+  - Haplochromis sauvagei
+  - computer vision
+  - DeepLabCut

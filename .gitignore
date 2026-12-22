@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+**/data/
+**/outputs/
+export/
+*.mp4
+*.h5

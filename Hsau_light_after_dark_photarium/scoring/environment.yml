@@ -1,0 +1,42 @@
+# conda env create -f environment.yml
+name: melanic_scoring
+channels: [conda-forge]
+dependencies:
+  - python=3.10
+  - ffmpeg
+  - pip
+  - pip:
+      - deeplabcut==2.3.11
+      - tensorflow==2.12.0
+      - tensorflow-estimator==2.12.0
+      - tensorflow-io-gcs-filesystem==0.37.1; sys_platform != "win32"
+      - tensorflow-io-gcs-filesystem==0.31.0; sys_platform == "win32"
+      - keras==2.12.0
+      - tf-slim==1.1.0
+      - tensorpack==0.11
+      - imgaug==0.4.0
+      - dlclibrary==0.0.7
+      - filterpy==1.4.5
+      - ruamel.yaml==0.18.10
+      - PyYAML==6.0.1
+      - numba==0.59.1
+      - msgpack==1.0.7
+      - numpy==1.23.5
+      - pandas==2.2.2
+      - scipy==1.13.0
+      - scikit-image==0.22.0
+      - scikit-learn==1.4.2
+      - statsmodels==0.14.1
+      - matplotlib==3.8.4
+      - seaborn==0.13.2
+      - opencv-python==4.9.0.80
+      - imageio==2.34.0
+      - pillow==10.3.0
+      - h5py==3.11.0
+      - tables==3.8.0
+      - numexpr==2.9.0
+      - blosc2==2.0.0
+      - openpyxl==3.1.2
+      - et-xmlfile==1.1.0
+      - icecream==2.1.4
+      - tqdm==4.66.2

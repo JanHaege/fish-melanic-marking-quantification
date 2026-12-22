@@ -1,0 +1,19 @@
+name: fish_marking_analysis
+channels:
+  - conda-forge
+dependencies:
+  - python=3.9.18
+  - pip
+  - pip:
+      - numpy==1.26.1
+      - pandas==2.1.2
+      - scipy==1.11.3
+      - matplotlib==3.8.0
+      - statsmodels==0.14.0
+      - opencv-contrib-python==4.10.0.84
+      - pillow==10.0.1
+      - kneed==0.8.5
+      - pymupdf==1.26.5
+      - openpyxl==3.1.5
+      - pyyaml==6.0.1
+      - imageio-ffmpeg==0.4.9
